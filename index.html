@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For My Queen 👑</title>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <style>
+        body {
+            margin: 0; padding: 0;
+            background: linear-gradient(135deg, #1a0a0a 0%, #050505 100%); 
+            color: white; font-family: 'Segoe UI', sans-serif;
+            overflow: hidden; display: flex;
+            justify-content: center; align-items: center; height: 100vh;
+        }
+
+        /* Liquid Glass Background */
+        body::before {
+            content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 320"><path fill="%23ff4757" fill-opacity="0.05" d="M0,160L48,176C96,192,192,224,288,213.3C384,203,480,149,576,149.3C672,149,768,203,864,218.7C960,235,1056,213,1152,186.7C1248,160,1344,128,1392,112L1440,96L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z"></path></svg>');
+            background-size: cover; z-index: 0; animation: wave 12s infinite linear;
+        }
+        @keyframes wave { 0% { background-position-x: 0px; } 100% { background-position-x: 1440px; } }
+
+        audio { display: none; }
+        .scene {
+            text-align: center; width: 100%; padding: 25px; box-sizing: border-box;
+            transition: opacity 0.8s ease-in-out;
+            position: absolute; opacity: 0; display: none; z-index: 10;
+        }
+        #scene1 { opacity: 1; display: block; }
+
+        .btn-glass {
+            margin-top: 35px; padding: 14px 35px; background: rgba(255, 71, 87, 0.2);
+            border: 1px solid rgba(255, 71, 87, 0.5); border-radius: 40px;
+            color: white; font-weight: bold; cursor: pointer; backdrop-filter: blur(8px);
+        }
+
+        #giftIcon { width: 145px; filter: drop-shadow(0 0 20px #ff4757); cursor: pointer; animation: pulse 2s infinite; }
+        @keyframes pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.06); } }
+        
+        .story-text { 
+            font-size: 1.3rem; font-weight: 600; text-shadow: 0 0 10px #ff4757; 
+            line-height: 1.8; background: rgba(0,0,0,0.5); padding: 20px; 
+            border-radius: 15px; border-left: 5px solid #ff4757; max-width: 500px; margin: auto;
+        }
+        
+        #cardFrame {
+            padding: 30px; background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 215, 0, 0.4); border-radius: 20px;
+            width: 90%; max-width: 450px; backdrop-filter: blur(12px);
+        }
+
+        .emoji { position: absolute; bottom: -50px; font-size: 30px; z-index: 1; animation: floatEmoji 7s linear infinite; }
+        @keyframes floatEmoji { 0% { transform: translateY(0) rotate(0deg); opacity: 1; } 100% { transform: translateY(-120vh) rotate(360deg); opacity: 0; } }
+    </style>
+</head>
+<body>
+
+    <div id="scene1" class="scene">
+        <img src="gift-box.png" id="giftIcon" onclick="next(1, 2)" alt="Gift">
+        <p style="color: #ff6b81; margin-top:25px; font-weight:bold; font-size: 1.3rem;">Didi, aapke liye ek bahut special surprise... 🥰🤗</p>
+    </div>
+
+    <div id="scene2" class="scene">
+        <h1 style="font-size: 2.2rem; background: linear-gradient(to right, #ffd700, #ff4757); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">✨ HAPPY BIRTHDAY DIDI ✨</h1>
+        <img src="cake.png" id="cakeImg" style="width:200px; cursor:pointer;" onclick="celebrate()" alt="Cake">
+        <p id="instr" style="margin-top:20px; color: #fff; font-weight: bold;">Cake par click karein! 🎂</p>
+    </div>
+
+    <div id="scene3" class="scene"><div class="story-text">Jaise hum aaj saath hain, waise hi kal bhi rahenge pyaari Behen... Waqt badal jayega, halaat badal jayenge, par mera pyar kabhi nahi badlega. Aap meri himmat ho aur aapka har dukh ab mera hai... 💖</div><button class="btn-glass" onclick="next(3, 4)">Next ➔</button></div>
+    <div id="scene4" class="scene"><div class="story-text">Jindagi bhar aap mere saath rahengi, meri sabse pyaari Didi... Aapne mujhe chalna sikhaya, sahi galat ka fark samjhaya. Mera har din aapki muskurahat se shuru hota hai aur hamesha rahega... ✨</div><button class="btn-glass" onclick="next(4, 5)">Next ➔</button></div>
+    <div id="scene5" class="scene"><div class="story-text">Chahe duniya idhar ki udhar ho jaye, main aapka sath kabhi nahi chhodunga Behen... Har mushkil mein aapke aage khada rahunga, dhaal bankar. Aapka bhai aapki khushi ke liye kuch bhi kar sakta hai... 🤝</div><button class="btn-glass" onclick="next(5, 6)">Next ➔</button></div>
+    <div id="scene6" class="scene"><div class="story-text">Agle janam mein bhi Rab mujhe aapka hi bhai banaye, meri Didi... Aap jaisi didi milna naseeb ki baat hai, aur main sabse khush-naseeb hoon. Humari yeh pyaari si dosti barkarar rahegi... 🙏🌸</div><button class="btn-glass" onclick="next(6, 7)">Next ➔</button></div>
+    <div id="scene7" class="scene"><div class="story-text">Aapki har muskurahat ki zimmedari meri hai, meri jaan se pyaari Behen... Duniya ki koi bhi takleef aap tak aane se pehle mujhse guzregi. Aap bas hamesha aise hi khilkhilati raho... 😊💖</div><button class="btn-glass" onclick="next(7, 8)">Next ➔</button></div>
+    <div id="scene8" class="scene"><div class="story-text">Rab se bas yahi dua hai ki aap hamesha hamesha khush rahen meri Didi... Kaamyabi aapke kadam choome aur aapki har khwaish puri ho. Main har mod par aapke saath hoon... 👑✨</div><button class="btn-glass" onclick="next(8, 9)">Mera Letter 💌</button></div>
+
+    <div id="scene9" class="scene">
+        <div id="cardFrame">
+            <h2 style="color: #ffd700; text-align: center; font-family: cursive;">💌 My Life's Queen 💌</h2>
+            <div id="messageArea" style="line-height:1.7; font-size:1.1rem; min-height:220px; text-align: left;"></div>
+            <button onclick="location.reload()" class="btn-glass" style="width:100%; margin-top:20px;">Wapas Shuru Karein 📱</button>
+        </div>
+    </div>
+
+    <audio id="mainAudio" src="birthday-main.mp3" preload="auto"></audio>
+    <audio id="bgAudio" src="bg-beats.mp3" preload="auto"></audio>
+
+    <script>
+        const main = document.getElementById('mainAudio');
+        const bg = document.getElementById('bgAudio');
+
+        // Sabka volume Full!
+        main.volume = 1.0;
+        bg.volume = 1.0; 
+
+        // Jab pehla gaana khatam ho
+        main.onended = function() {
+            console.log("Playing Piano...");
+            bg.currentTime = 0;
+            bg.play().catch(e => console.log("Error playing piano: ", e));
+        };
+
+        // Jab dusra gaana (Piano) khatam ho, wapas main play karo
+        bg.onended = function() {
+            console.log("Playing Birthday Song...");
+            main.currentTime = 15;
+            main.play().catch(e => console.log("Error playing main: ", e));
+        };
+
+        function next(curr, nx) {
+            const c = document.getElementById('scene' + curr);
+            const n = document.getElementById('scene' + nx);
+            c.style.opacity = '0';
+            setTimeout(() => {
+                c.style.display = 'none'; n.style.display = 'block';
+                setTimeout(() => { n.style.opacity = '1'; }, 50);
+            }, 800);
+
+            if(curr === 1) { 
+                main.currentTime = 15;
+                main.play(); 
+                setInterval(createEmoji, 250); // Ghane Emojis
+            }
+            if(nx === 9) { typeWriter(); }
+        }
+
+        function celebrate() {
+            confetti({ particleCount: 300, spread: 90, origin: { y: 0.6 } });
+            document.getElementById('instr').innerHTML = "<b style='color:#ffd700;'>HAPPY BIRTHDAY! 👑</b>";
+            setTimeout(() => { next(2, 3); }, 3000);
+        }
+
+        const msgs = [
+            "Meri pyari Behen ke liye...",
+            "Aapne hamesha mera khayal rakha, ab meri baari hai. Main hamesha aapka sath dunga. 💖",
+            "Aap meri Queen ho. Agle 7 janam tak hum aise hi saath rahenge. 🌍",
+            "Wada hai mera, aapki khushi ke liye kuch bhi karunga. Happy Birthday! 🎉"
+        ];
+        let m=0, c=0;
+        function typeWriter() {
+            if(m < msgs.length) {
+                if(c < msgs[m].length) {
+                    document.getElementById('messageArea').innerHTML += msgs[m].charAt(c);
+                    c++; setTimeout(typeWriter, 35);
+                } else {
+                    document.getElementById('messageArea').innerHTML += "<br><br>";
+                    m++; c=0; setTimeout(typeWriter, 800);
+                }
+            }
+        }
+
+        function createEmoji() {
+            const e = ['🥰','🤗','😉','😍','😊','🤩','🥳','🤗','🤭','🥳','🤩','😍'];
+            const d = document.createElement('div');
+            d.className = 'emoji'; d.innerText = e[Math.floor(Math.random()*e.length)];
+            d.style.left = Math.random()*100 + 'vw';
+            document.body.appendChild(d);
+            setTimeout(() => d.remove(), 7000);
+        }
+    </script>
+</body>
+</html>
